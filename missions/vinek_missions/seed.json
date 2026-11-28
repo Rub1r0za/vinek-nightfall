@@ -1,0 +1,16 @@
+[
+  {"category":"Python","legacy_title":"Parse structured input","title":"Valida datos estructurados","description":"Escribe un programa Python que valide un documento JSON pequeño y muestre errores comprensibles.","difficulty":"easy"},
+  {"category":"Python","legacy_title":"Test a CLI","title":"Prueba una herramienta de terminal","description":"Añade tres pruebas unitarias a un programa local e inofensivo de línea de comandos.","difficulty":"easy"},
+  {"category":"Linux","legacy_title":"Read permissions","title":"Interpreta permisos","description":"Explica los permisos de cinco archivos de tu directorio personal usando stat, sin modificarlos.","difficulty":"easy"},
+  {"category":"Linux","legacy_title":"Service anatomy","title":"Anatomía de un servicio","description":"Inspecciona la unidad de un servicio de usuario y documenta sus dependencias sin activarlo.","difficulty":"medium"},
+  {"category":"Redes","legacy_title":"Packet header study","title":"Estudia una cabecera de red","description":"Decodifica una cabecera de un paquete de ejemplo sin conexión e identifica sus campos Ethernet e IP.","difficulty":"medium"},
+  {"category":"Redes","legacy_title":"Subnet practice","title":"Practica subredes","description":"Calcula los equipos disponibles, la dirección de red y la de difusión de tres redes CIDR de ejemplo.","difficulty":"easy"},
+  {"category":"Seguridad web","legacy_title":"Threat model a form","title":"Modela amenazas de un formulario","description":"Analiza amenazas de un formulario de acceso ficticio y propone controles defensivos, sin probar sistemas reales.","difficulty":"medium"},
+  {"category":"Seguridad web","legacy_title":"Headers workshop","title":"Taller de cabeceras HTTP","description":"Construye una respuesta estática local con cabeceras de seguridad adecuadas y explica cada una.","difficulty":"easy"},
+  {"category":"Active Directory","legacy_title":"Kerberos concepts","title":"Comprende Kerberos","description":"Dibuja el intercambio de mensajes AS y TGS para un dominio ficticio de un laboratorio sin conexión.","difficulty":"medium"},
+  {"category":"Active Directory","legacy_title":"Identity inventory","title":"Inventario de identidades","description":"Diseña un inventario de usuarios, grupos y equipos de laboratorio siguiendo el principio de mínimo privilegio.","difficulty":"easy"},
+  {"category":"Ingeniería inversa","legacy_title":"Strings triage","title":"Clasifica cadenas de texto","description":"Examina las cadenas de una muestra inofensiva compilada por ti y clasifica las pistas útiles.","difficulty":"medium"},
+  {"category":"Ingeniería inversa","legacy_title":"Assembly reading","title":"Lee código ensamblador","description":"Anota diez líneas de ensamblador generado al compilar un programa que muestre Hola, mundo.","difficulty":"medium"},
+  {"category":"CTF","legacy_title":"Write a solve log","title":"Documenta una resolución","description":"Documenta hipótesis, intentos fallidos y pasos de solución de un reto autorizado sin conexión.","difficulty":"easy"},
+  {"category":"CTF","legacy_title":"Encoding ladder","title":"Escalera de codificaciones","description":"Crea y resuelve un reto local con tres codificaciones reversibles.","difficulty":"easy"}
+]

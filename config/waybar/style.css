@@ -1,0 +1,19 @@
+@define-color bg #0A0911;
+@define-color surface #181424;
+@define-color violet #A855F7;
+@define-color lilac #C4B5FD;
+@define-color cyan #4DE3E6;
+@define-color rose #FF5C9D;
+@define-color fg #F1EAFF;
+@import url("/home/rubi/vinek-nightfall/config/waybar/colors.css");
+* { border: none; border-radius: 0; font-family: "JetBrainsMono Nerd Font", monospace; font-size: 12px; min-height: 0; }
+window#waybar { background: rgba(10, 9, 17, 0.94); color: @fg; border: 1px solid alpha(@violet, 0.55); border-radius: 12px; }
+#custom-brand { color: @violet; font-weight: bold; padding: 0 12px; }
+#custom-session { color: @cyan; }
+#workspaces button:hover { background: @surface; color: @cyan; }
+#workspaces button { color: @lilac; padding: 0 9px; border-radius: 8px; margin: 4px 2px; }
+#workspaces button.active { color: @bg; background: linear-gradient(90deg, @violet, @cyan); }
+#workspaces button.urgent { background: @rose; color: @bg; }
+#clock, #cpu, #memory, #network, #pulseaudio, #tray, #custom-notifications, #window { padding: 0 10px; margin: 4px 2px; background: alpha(@surface, 0.88); border-radius: 8px; }
+#clock { color: @cyan; } #cpu, #memory { color: @lilac; } #network { color: @cyan; }
+

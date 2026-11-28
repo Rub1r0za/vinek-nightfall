@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vinek-nightfall"
+version = "1.0.0"
+description = "Local greeter and educational mission system for ViNEK NIGHTFALL"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+vinek-greeter = "vinek_greeter.cli:main"
+mission = "vinek_missions.cli:main"
+
+[tool.setuptools]
+package-dir = {vinek_greeter = "greeter/vinek_greeter", vinek_missions = "missions/vinek_missions"}
+packages = ["vinek_greeter", "vinek_missions"]
+
+[tool.setuptools.package-data]
+vinek_missions = ["seed.json"]
+vinek_greeter = ["phrases.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+case "${1:-}" in
+  home|recon|web|code|focus) exec python "$root/scripts/nightfall.py" mode "$1" ;;
+  *) echo 'Usage: nightfall-mode {home|recon|web|code|focus}' >&2; exit 2 ;;
+esac

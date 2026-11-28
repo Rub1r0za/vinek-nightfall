@@ -1,0 +1,4 @@
+QWidget { background-color: #0A0911; color: #F1EAFF; }
+QLineEdit, QTextEdit, QPlainTextEdit { background-color: #181424; selection-background-color: #A855F7; }
+QPushButton { background-color: #181424; border: 1px solid #A855F7; padding: 6px; }
+QPushButton:hover { border-color: #4DE3E6; }

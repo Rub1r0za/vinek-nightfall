@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+command -v grim >/dev/null
+command -v slurp >/dev/null
+selection=$(slurp) || exit 0
+mkdir -p "$HOME/Pictures/Nightfall"
+grim -g "$selection" "$HOME/Pictures/Nightfall/$(date +%Y%m%d-%H%M%S).png"

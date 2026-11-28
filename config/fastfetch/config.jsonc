@@ -1,0 +1,1 @@
+{"logo":{"type":"none"},"display":{"color":{"keys":"magenta","title":"cyan"}},"modules":["title","os","kernel","wm","terminal","cpu","gpu","memory","disk"]}

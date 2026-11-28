@@ -1,0 +1,2 @@
+"""ViNEK educational mission tracker."""
+

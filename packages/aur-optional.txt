@@ -1,0 +1,5 @@
+# AUR candidates: verify PKGBUILD and storage impact manually. Never consumed automatically.
+# swww is no longer in the official repositories and its original upstream is archived.
+swww
+nuclei-bin
+burpsuite

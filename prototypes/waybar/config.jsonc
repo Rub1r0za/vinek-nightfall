@@ -1,0 +1,19 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "spacing": 8,
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["pulseaudio", "memory", "cpu", "network", "tray", "custom/notifications"],
+  "hyprland/workspaces": {"format": "{name}", "disable-scroll": true, "all-outputs": true, "persistent-workspaces": {"1": [], "2": [], "3": [], "4": [], "5": []}},
+  "hyprland/window": {"max-length": 44},
+  "clock": {"format": "{:%a %d · %H:%M}", "tooltip-format": "<big>{:%Y %B}</big>\n<tt>{calendar}</tt>"},
+  "cpu": {"format": "CPU {usage}%", "interval": 3},
+  "memory": {"format": "RAM {percentage}%", "interval": 3},
+  "network": {"format-wifi": "󰖩 {signalStrength}%", "format-ethernet": "󰈀 LINK", "format-disconnected": "󰖪 OFF"},
+  "pulseaudio": {"format": "{icon} {volume}%", "format-muted": "󰖁 mute", "format-icons": ["󰕿", "󰖀", "󰕾"], "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"},
+  "tray": {"spacing": 8},
+  "custom/notifications": {"format": "󰂚", "tooltip": false, "on-click": "swaync-client -t -sw"}
+}
+

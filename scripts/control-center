@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+menu() { "$root/scripts/launcher" -dmenu -p "$1"; }
+items() {
+  local name icon
+  while IFS='|' read -r name icon; do
+    printf '%s\0icon\x1f%s\n' "$name" "$icon"
+  done <<'ITEMS'
+Aplicaciones|applications-other
+HOME|user-home
+RECON|network-workgroup
+WEB|web-browser
+CODE|applications-development
+FOCUS|preferences-desktop-notification
+Misión del día|view-task
+Objetivo (settarget)|mark-location
+Limpiar objetivo|edit-clear
+Notificaciones|preferences-desktop-notification
+Almacenamiento|drive-harddisk
+Atajos|input-keyboard
+Fondo local|preferences-desktop-wallpaper
+Personaje local|avatar-default
+Blur|preferences-desktop-display
+Perfil ligero|battery
+Efectos normales|preferences-desktop-display
+Tarea activa|view-task
+Backup|document-save
+Restauración|edit-undo
+Herramientas|applications-utilities
+ITEMS
+}
+choice=$(items | menu NIGHTFALL) || exit 0
+case "$choice" in
+ 'Aplicaciones') exec "$root/scripts/launcher" ;;
+ 'Objetivo (settarget)')
+   address=$(printf '' | menu 'IP o dominio del laboratorio') || exit 0
+   [[ -n $address ]] && "$root/scripts/settarget" "$address" ;;
+ 'Limpiar objetivo') "$root/scripts/settarget" --clear ;;
+ 'Fondo local'|'Personaje local')
+   path=$(printf '' | menu 'Ruta de imagen local') || exit 0
+   action=wallpaper; [[ $choice == 'Personaje local' ]] && action=character
+   python "$root/scripts/nightfall.py" "$action" "$path" ;;
+ 'Blur') value=$(printf '0\n3\n6\n' | menu Blur) || exit 0; python "$root/scripts/nightfall.py" blur "$value" ;;
+ 'Perfil ligero') python "$root/scripts/nightfall.py" effects light ;;
+ 'Efectos normales') python "$root/scripts/nightfall.py" effects normal ;;
+ 'Tarea activa') value=$(printf '' | menu 'Etiqueta de tarea') || exit 0; python "$root/scripts/nightfall.py" task "$value" ;;
+ 'Backup') "$root/scripts/backup-dotfiles.sh" ;;
+ 'Restauración') kitty --config "$root/config/kitty/profile.conf" --hold less "$root/docs/INSTALL.md" ;;
+ 'Herramientas')
+   app=$(printf 'firefox\nthunar\nbtop\nyazi\nnvim\nwireshark\nburpsuite\nghidra\n' | menu Herramientas) || exit 0
+   case "$app" in
+     btop|yazi|nvim) command -v "$app" >/dev/null && kitty --config "$root/config/kitty/profile.conf" "$root/scripts/nightfall-app" "$app" ;;
+     firefox|thunar|wireshark|burpsuite|ghidra) command -v "$app" >/dev/null && "$app" ;;
+   esac ;;
+ HOME|RECON|WEB|CODE|FOCUS) "$root/scripts/nightfall-mode" "${choice,,}" ;;
+ 'Misión del día') kitty --config "$root/config/kitty/profile.conf" --hold "$root/scripts/mission" random --daily ;;
+ 'Notificaciones') swaync-client -t -sw ;;
+ 'Almacenamiento') kitty --config "$root/config/kitty/profile.conf" --hold df -h / /home/rubi/labs ;;
+ 'Atajos') kitty --config "$root/config/kitty/profile.conf" --hold less "$root/docs/KEYBINDS.md" ;;
+esac

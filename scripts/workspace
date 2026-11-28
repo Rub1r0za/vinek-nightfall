@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Explicit launcher: selection never starts applications automatically.
+set -Eeuo pipefail
+name=${1:-}
+case "${name^^}" in
+  HOME|1|01) id=1 ;;
+  RECON|2|02) id=2 ;;
+  WEB|3|03) id=3 ;;
+  CODE|4|04) id=4 ;;
+  FOCUS|5|05) id=5 ;;
+  *) echo "usage: workspace {home|recon|web|code|focus}" >&2; exit 2 ;;
+esac
+hyprctl dispatch "hl.dsp.focus({ workspace = $id })"
+if [[ $id == 5 ]]; then
+  swaync-client -dn 2>/dev/null || true
+else
+  swaync-client -df 2>/dev/null || true
+fi
+

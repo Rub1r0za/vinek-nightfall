@@ -1,0 +1,36 @@
+format = "$os$username$hostname$directory$git_branch$git_status$python$cmd_duration$line_break$character"
+palette = "nightfall"
+[palettes.nightfall]
+background = "#0A0911"
+surface = "#181424"
+violet = "#A855F7"
+lilac = "#C4B5FD"
+cyan = "#4DE3E6"
+rose = "#FF5C9D"
+foreground = "#F1EAFF"
+[os]
+disabled = false
+style = "bold cyan"
+[username]
+show_always = true
+style_user = "bold violet"
+format = "[$user]($style)"
+[hostname]
+ssh_only = false
+style = "lilac"
+format = "[@$hostname ]($style)"
+[directory]
+style = "bold cyan"
+truncation_length = 4
+[git_branch]
+symbol = "󰘬 "
+style = "violet"
+[git_status]
+style = "rose"
+[python]
+symbol = " "
+style = "lilac"
+[character]
+success_symbol = "[❯](bold cyan)"
+error_symbol = "[❯](bold rose)"
+

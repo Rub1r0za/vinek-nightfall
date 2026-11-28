@@ -1,0 +1,8 @@
+@define-color bg rgba(10,9,17,.94); @define-color surface #181424; @define-color violet #A855F7; @define-color lilac #C4B5FD; @define-color cyan #4DE3E6; @define-color rose #FF5C9D; @define-color fg #F1EAFF;
+* { font-family: "JetBrainsMono Nerd Font", monospace; color: @fg; }
+.control-center { background: @bg; border: 2px solid @violet; border-radius: 16px; }
+.notification-row .notification-background .notification { background: @surface; border-left: 3px solid @cyan; border-radius: 12px; margin: 7px; padding: 8px; }
+.critical { border-color: @rose; }
+.widget-title { color: @lilac; margin: 12px; font-size: 1.2rem; }
+.widget-dnd { margin: 8px 12px; }
+

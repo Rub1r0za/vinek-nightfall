@@ -1,0 +1,15 @@
+[display]
+compact = false
+silent = false
+# Set this only to an original or user-supplied local image.
+image = "/home/rubi/vinek-nightfall/assets/original/nightfall-anime.png"
+
+[messages]
+items = [
+  "Una terminal. Infinitas posibilidades.",
+  "Lee el código. Cuestiona los valores predeterminados.",
+  "Python convierte la curiosidad en herramientas.",
+  "El hacking ético comienza con permiso.",
+  "Los pequeños cambios construyen grandes sistemas.",
+]
+

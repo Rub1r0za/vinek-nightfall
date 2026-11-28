@@ -1,0 +1,22 @@
+format = "[󰣇 NIGHTFALL ](bold #A855F7)$directory$git_branch$git_status$python${custom.target}$line_break$character"
+[custom.target]
+command = "$HOME/vinek-nightfall/scripts/settarget --prompt"
+when = true
+shell = ["sh"]
+format = "[$output]($style) "
+style = "bold #4DE3E6"
+[directory]
+style = "bold #4DE3E6"
+truncation_length = 4
+home_symbol = "󰋜 ~"
+[git_branch]
+symbol = "󰘬 "
+style = "#C4B5FD"
+[git_status]
+style = "#FF5C9D"
+[python]
+symbol = " "
+style = "#C4B5FD"
+[character]
+success_symbol = "[❯](bold #4DE3E6)"
+error_symbol = "[❯](bold #FF5C9D)"

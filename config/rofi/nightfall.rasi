@@ -1,0 +1,70 @@
+configuration {
+    modes: "drun,run";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: "Aplicaciones";
+    display-run: "Comandos";
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font 12";
+}
+* {
+    bg: #0A0911f5;
+    surface: #181424ff;
+    violet: #A855F7ff;
+    lilac: #C4B5FDff;
+    cyan: #4DE3E6ff;
+    fg: #F1EAFFff;
+    background-color: transparent;
+    text-color: @fg;
+}
+window {
+    width: 680px;
+    border: 2px;
+    border-color: @violet;
+    border-radius: 14px;
+    background-color: @bg;
+    children: [mainbox];
+}
+mainbox {
+    padding: 18px;
+    spacing: 12px;
+    children: [inputbar, message, listview];
+}
+inputbar {
+    padding: 12px;
+    border-radius: 9px;
+    background-color: @surface;
+    children: [prompt, entry];
+}
+prompt {
+    text-color: @cyan;
+    padding: 0 12px 0 0;
+}
+entry {
+    placeholder: "Buscar…";
+    placeholder-color: @lilac;
+}
+listview {
+    lines: 8;
+    columns: 1;
+    spacing: 6px;
+    fixed-height: true;
+}
+element {
+    padding: 10px;
+    spacing: 12px;
+    border-radius: 8px;
+    children: [element-icon, element-text];
+}
+element selected.normal {
+    background-color: @violet;
+    text-color: #0A0911ff;
+}
+element-icon {
+    size: 28px;
+}
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}
+

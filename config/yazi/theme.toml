@@ -1,0 +1,11 @@
+[mgr]
+cwd = { fg = "#4DE3E6" }
+border_style = { fg = "#A855F7" }
+
+[indicator]
+current = { fg = "#F1EAFF", bg = "#181424" }
+preview = { fg = "#C4B5FD", bg = "#181424" }
+
+[tabs]
+active = { fg = "#0A0911", bg = "#A855F7", bold = true }
+inactive = { fg = "#C4B5FD", bg = "#181424" }

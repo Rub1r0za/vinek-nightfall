@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Dedicated profiles; never replaces the user's default application config.
+set -euo pipefail
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+app=${1:-}
+[[ $# -gt 0 ]] && shift
+case "$app" in
+  btop) exec btop --config "$root/config/btop/btop.conf" --themes-dir "$root/config/btop/themes" "$@" ;;
+  yazi) export YAZI_CONFIG_HOME="$root/config/yazi"; exec yazi "$@" ;;
+  nvim) exec nvim -u "$root/config/nvim/init.lua" "$@" ;;
+  *) echo 'Usage: nightfall-app {btop|yazi|nvim}' >&2; exit 2 ;;
+esac

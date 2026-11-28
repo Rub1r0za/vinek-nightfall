@@ -1,0 +1,8 @@
+# Official package candidates. Install interactively; sudo requires password here.
+btop
+yazi
+neovim
+grim
+slurp
+wl-clipboard
+swaybg

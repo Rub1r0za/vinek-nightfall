@@ -1,0 +1,24 @@
+# Review first; optional packages from official Arch repositories.
+hyprland
+waybar
+kitty
+rofi
+swaync
+hyprlock
+hypridle
+starship
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+hyprpolkitagent
+pacman-contrib
+python
+python-pipx
+git
+neovim
+nmap
+wireshark-qt
+tcpdump
+ffuf
+gobuster
+feroxbuster
+ghidra

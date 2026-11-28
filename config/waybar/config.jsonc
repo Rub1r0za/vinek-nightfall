@@ -1,0 +1,26 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "spacing": 8,
+  "margin-top": 7,
+  "margin-left": 8,
+  "margin-right": 8,
+  "output": "DP-2",
+  "modules-left": ["custom/brand", "hyprland/workspaces"],
+  "modules-center": ["custom/session"],
+  "modules-right": ["custom/target", "cpu", "memory", "network", "pulseaudio", "clock", "custom/notifications"],
+  "custom/brand": {"format": "󰣇 ViNEK", "on-click": "/home/rubi/vinek-nightfall/scripts/control-center", "tooltip": false},
+  "custom/session": {"exec": "python /home/rubi/vinek-nightfall/scripts/nightfall.py hud", "return-type": "json", "interval": 2, "max-length": 58},
+  "custom/target": {"exec": "/home/rubi/vinek-nightfall/scripts/settarget --prompt", "interval": 2, "max-length": 48, "tooltip": false},
+  "hyprland/workspaces": {"format": "{name}", "disable-scroll": true, "all-outputs": false, "persistent-workspaces": {"1": [], "2": [], "3": [], "4": [], "5": []}},
+  "hyprland/window": {"max-length": 44},
+  "clock": {"format": "{:%a %d · %H:%M}", "tooltip-format": "<big>{:%Y %B}</big>\n<tt>{calendar}</tt>"},
+  "cpu": {"format": "CPU {usage}%", "interval": 3},
+  "memory": {"format": "RAM {percentage}%", "interval": 3},
+  "network": {"format-wifi": "󰖩 {signalStrength}%", "format-ethernet": "󰈀 LINK", "format-disconnected": "󰖪 OFF"},
+  "pulseaudio": {"format": "{icon} {volume}%", "format-muted": "󰖁 mute", "format-icons": ["󰕿", "󰖀", "󰕾"], "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"},
+  "tray": {"spacing": 8},
+  "custom/notifications": {"format": "󰂚", "tooltip": false, "on-click": "swaync-client -t -sw"}
+}
+

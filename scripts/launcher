@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Shared Rofi entry point. Keep dmenu stdin/stdout untouched.
+set -euo pipefail
+root="$(dirname -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")")"
+[[ -n ${WAYLAND_DISPLAY:-} ]] && unset DISPLAY
+if (( $# == 0 )); then set -- -show drun; fi
+exec /usr/bin/rofi -no-config -theme "$root/config/rofi/nightfall.rasi" \
+  -show-icons -icon-theme Papirus-Dark -application-fallback-icon application-x-executable "$@"
